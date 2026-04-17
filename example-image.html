@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Display Example</title>
+    <script type="module" src="./src/my-element.ts"></script>
+</head>
+<body>
+    <h1>Base64 Image Display Example</h1>
+    
+    <my-element id="widget"></my-element>
+
+    <script>
+        // Example of how to set photo data using the new Photo array structure
+        const widget = document.getElementById('widget');
+        
+        // Example base64 encoded image (1x1 pixel red PNG)
+        const exampleImageData = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+        
+        // Set the input data with Photo array
+        widget.inputData = {
+            Photo: [
+                {
+                    imageContentType: 'image/png',
+                    imageData: exampleImageData
+                }
+            ],
+            greetingTitle: 'Photos Test',
+            personSwap: 'Hello'
+        };
+        
+        // You can also update the photos dynamically
+        setTimeout(() => {
+            // Example with a larger base64 image (you would replace this with real image data)
+            const largerImageData = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzAwN2ZmZiIvPgogIDx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgRXhhbXBsZTwvdGV4dD4KPC9zdmc+';
+            
+            // Extract just the base64 part (remove data:image/svg+xml;base64,)
+            const base64Data = largerImageData.split(',')[1];
+            
+            widget.inputData = {
+                ...widget.inputData,
+                Photo: [
+                    {
+                        imageContentType: 'image/png',
+                        imageData: exampleImageData
+                    },
+                    {
+                        imageContentType: 'image/svg+xml',
+                        imageData: base64Data
+                    }
+                ]
+            };
+        }, 3000);
+    </script>
+</body>
+</html>

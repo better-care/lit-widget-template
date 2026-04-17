@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My app</title>
+    <link rel="stylesheet" href="../src/my-element-styles.ts" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+        background-color: #ededed;
+      }
+    </style>
+  </head>
+  <body>
+    <my-element>
+      <p>This is child content</p>
+    </my-element>
+
+    <script>
+      // Test listener for output data
+      document.addEventListener('DOMContentLoaded', () => {
+        const widget = document.querySelector('my-element');
+        
+        // Listen for output data
+        widget.addEventListener('output-data', (event) => {
+          console.log('✅ Output data received:', event.detail);
+          
+          // Show visual feedback
+          const feedback = document.getElementById('feedback') || createFeedback();
+          feedback.textContent = `Last output: ${event.detail} (Click count)`;
+          feedback.style.backgroundColor = '#d4edda';
+          feedback.style.color = '#155724';
+        });
+        
+        console.log('🎯 Output data listener ready!');
+      });
+      
+      function createFeedback() {
+        const div = document.createElement('div');
+        div.id = 'feedback';
+        div.style.cssText = `
+          position: fixed;
+          top: 10px;
+          right: 10px;
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          background: #f8f9fa;
+          font-family: monospace;
+          z-index: 1000;
+        `;
+        div.textContent = 'Waiting for output data...';
+        document.body.appendChild(div);
+        return div;
+      }
+    </script>
+
+    <script type="module" src="../my-element.js"></script>
+  </body>
+</html>
